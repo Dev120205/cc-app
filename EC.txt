@@ -1,0 +1,117 @@
+Complete Guide: Deploying MERN E-Commerce Application
+on AWS EC2
+This guide explains how to deploy the MERN E-Commerce application from GitHub to an AWS EC2 Ubuntu server
+using MongoDB Atlas.
+
+Step 1: Launch AWS EC2 Instance
+1. Login to AWS Console.
+2. Open EC2 Dashboard.
+3. Click 'Launch Instance'.
+4. Configure:
+- Name: mern-ecommerce
+- OS: Ubuntu Server 22.04 LTS
+- Instance Type: t2.micro
+5. Create a key pair (.pem).
+6. Configure security group ports:
+- 22 (SSH)
+- 5000 (Backend)
+- 5173 (Frontend)
+- 80 (HTTP)
+7. Launch the instance.
+
+Step 2: Connect to EC2
+Open PowerShell/Terminal and run:
+ssh -i ecommerce-key.pem ubuntu@YOUR_PUBLIC_IP
+Example:
+ssh -i ecommerce-key.pem ubuntu@3.82.38.214
+
+Step 3: Update Ubuntu
+Run:
+sudo apt update && sudo apt upgrade -y
+
+Step 4: Install Node.js
+Run:
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash sudo apt install nodejs -y
+Verify:
+node -v
+npm -v
+
+Step 5: Install Git
+Run:
+
+sudo apt install git -y
+Verify:
+git --version
+
+Step 6: Clone GitHub Repository
+Run:
+git clone https://github.com/NaishaGupta24/E-commerce.git
+Open project:
+cd E-commerce
+
+Step 7: Install Dependencies
+Run:
+npm install
+This automatically installs backend and frontend dependencies and builds the client.
+
+Step 8: Create MongoDB Atlas Database
+1. Open MongoDB Atlas.
+2. Create free M0 cluster.
+3. Create database user.
+4. Allow network access from anywhere (0.0.0.0/0).
+5. Copy MongoDB connection string.
+
+Step 9: Create .env File
+Run:
+nano .env
+Add:
+MONGO_URI=your_mongodb_atlas_connection_string
+PORT=5000
+Save using:
+CTRL + X
+Y
+ENTER
+
+Step 10: Start Backend Server
+Run:
+npm start
+If successful:
+- Backend runs on port 5000.
+- MongoDB connects successfully.
+
+Step 11: Run Frontend
+Go to client folder:
+cd client
+Run frontend:
+npm run dev -- --host 0.0.0.0
+Frontend runs on port 5173.
+
+Step 12: Open Website
+Backend URL:
+http://YOUR_PUBLIC_IP:5000
+Frontend URL:
+http://YOUR_PUBLIC_IP:5173
+Example:
+http://3.82.38.214:5173
+
+Common Errors and Fixes
+1. EADDRINUSE:
+Meaning backend already running.
+2. MongoDB Authentication Failed:
+Check username/password in MongoDB Atlas URL.
+3. Port Not Opening:
+Add inbound rule in AWS Security Group.
+4. Permission denied for .pem:
+Run:
+chmod 400 ecommerce-key.pem
+
+Final Deployment Architecture
+Frontend: React + Vite
+Backend: Node.js + Express
+Database: MongoDB Atlas
+Cloud VM: AWS EC2 Ubuntu
+Ports:
+- 5000 Backend
+- 5173 Frontend
+
+

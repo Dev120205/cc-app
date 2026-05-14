@@ -1,0 +1,106 @@
+Complete Guide: Deploying a Static Website on AWS EC2
+This PDF contains the complete beginner-friendly steps to deploy a static website from GitHub to an AWS EC2
+Ubuntu server using Nginx.
+
+Step 1: Launch AWS EC2 Instance
+1. Login to AWS Console.
+2. Open EC2 Dashboard.
+3. Click Launch Instance.
+4. Configure:
+- Name: static-website
+- Ubuntu Server 22.04
+- t2.micro
+5. Create .pem key pair.
+6. Open ports:
+- 22
+- 80
+- 443
+7. Launch instance.
+
+Step 2: Connect to EC2
+Commands:
+cd Downloads
+ssh -i static-key.pem ubuntu@YOUR_PUBLIC_IP
+
+Step 3: Install Nginx
+Commands:
+sudo apt update && sudo apt upgrade -y
+sudo apt install nginx -y
+sudo systemctl start nginx
+sudo systemctl enable nginx
+
+Step 4: Verify Nginx
+Command:
+sudo systemctl status nginx
+Expected:
+active (running)
+
+Step 5: Test Website
+Open browser:
+
+http://YOUR_PUBLIC_IP
+Expected:
+Welcome to nginx!
+
+Step 6: Install Git
+Command:
+sudo apt install git -y
+
+Step 7: Clone GitHub Repository
+Commands:
+git clone https://github.com/NaishaGupta24/cc-static-website.git
+cd cc-static-website
+
+Step 8: Check Website Files
+Command:
+ls
+Expected:
+index.html
+style.css
+script.js
+
+Step 9: Remove Default Nginx Files
+Command:
+sudo rm -rf /var/www/html/*
+
+Step 10: Copy Website Files
+Command:
+sudo cp -r * /var/www/html/
+
+Step 11: Restart Nginx
+Command:
+sudo systemctl restart nginx
+
+Step 12: Open Deployed Website
+Browser URL:
+http://YOUR_PUBLIC_IP
+
+Step 13: Update Website Remotely
+Push updates to GitHub:
+git add .
+git commit -m "updated website"
+git push
+On EC2:
+cd ~/cc-static-website
+git pull
+sudo cp -r * /var/www/html/
+sudo systemctl restart nginx
+
+Useful Commands
+Restart nginx:
+sudo systemctl restart nginx
+Stop nginx:
+sudo systemctl stop nginx
+Check status:
+sudo systemctl status nginx
+Pull latest changes:
+git pull
+
+Final Architecture
+Cloud VM: AWS EC2
+OS: Ubuntu
+Web Server: Nginx
+Frontend: HTML/CSS/JavaScript
+Version Control: GitHub
+
+

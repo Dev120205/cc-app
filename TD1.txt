@@ -1,0 +1,81 @@
+Complete MERN Task Management App Deployment Guide
+on AWS EC2
+Introduction
+This guide explains how to deploy a MERN Stack Task Management Application on AWS EC2 using MongoDB Atlas
+and GitHub. It also includes fixes for common EC2 React deployment issues.
+
+Step 1: Launch EC2 Instance
+Create an Ubuntu 22.04 EC2 instance with inbound ports 22, 3000, and 5000 open.
+
+Step 2: Connect to EC2
+Commands:
+cd Downloads
+ssh -i your-key.pem ubuntu@YOUR_PUBLIC_IP
+
+Step 3: Install Node.js
+Commands:
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash sudo apt install nodejs -y
+
+Step 4: Install Git
+Command:
+sudo apt install git -y
+
+Step 5: Clone GitHub Repository
+Commands:
+git clone https://github.com/YOUR_USERNAME/cc-to-do.git
+cd cc-to-do
+
+Step 6: Backend Setup
+
+Commands:
+cd backend
+npm install
+
+Step 7: Create Backend .env
+Command:
+nano .env
+Add:
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+
+Step 8: Start Backend
+Run:
+npm run dev
+OR
+node server.js
+
+Step 9: Frontend Setup
+Commands:
+cd ~/cc-to-do/frontend
+npm install
+
+Step 10: Fix react-scripts Permission Error
+If you get 'react-scripts: Permission denied', run:
+chmod +x node_modules/.bin/react-scripts
+
+Step 11: Fix xdg-open Error
+If you get 'spawn xdg-open ENOENT', run frontend using:
+BROWSER=none HOST=0.0.0.0 npm start
+
+Step 12: Configure Security Group
+
+Open ports 22, 3000, and 5000 in EC2 Security Group with source 0.0.0.0/0
+
+Step 13: Open Website
+Frontend:
+http://YOUR_PUBLIC_IP:3000
+Backend:
+http://YOUR_PUBLIC_IP:5000/api/tasks
+
+Useful Commands
+sudo lsof -i :3000
+sudo lsof -i :5000
+git pull
+
+Final Architecture
+Frontend: React
+Backend: Node.js + Express
+Database: MongoDB Atlas
+Cloud Platform: AWS EC2
+
+
